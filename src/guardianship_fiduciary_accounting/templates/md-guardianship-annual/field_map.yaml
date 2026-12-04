@@ -1,0 +1,76 @@
+# Maps every report figure to (a) how it is derived and (b) the document token
+# it fills. compute/ derives the figure; the renderer writes the token; verify/
+# recomputes the derivation independently. No golden numbers live here.
+form: md-guardianship-annual
+version: 1
+
+# Derivation vocabulary:
+#   input              hand-entered from a statement / prior report
+#   stated             entered on Part II (a debt has no ledger to sum)
+#   ledger             summed from the categorized ledger (see below)
+#   part               read from another report figure
+#   constant           fixed for this jurisdiction (value given)
+figures:
+  # ---- Part I — Assets (inputs from the statements) --------------------------
+  - {figure: re_beg,     token: RE_BEG,     part: I.A,  label: "Real estate — beginning", derivation: input}
+  - {figure: re_sale,    token: RE_SALE,    part: I.A,  label: "Real estate — sale price", derivation: input}
+  - {figure: re_mortgage_beg, token: RE_MORTGAGE_BEG, part: I.A, label: "Real estate — mortgage, beginning", derivation: input}
+  - {figure: re_mortgage_end, token: RE_MORTGAGE_END, part: I.A, label: "Real estate — mortgage, ending", derivation: input}
+  - {figure: cash_checking_beg, token: CASH_CHECKING_BEG, part: I.B, label: "Cash (checking) — beginning", derivation: input}
+  - {figure: cash_checking_end, token: CASH_CHECKING_END, part: I.B, label: "Cash (checking) — ending",    derivation: input}
+  - {figure: cash_savings_beg, token: CASH_SAVINGS_BEG, part: I.B, label: "Cash (savings) — beginning", derivation: input}
+  - {figure: cash_savings_end, token: CASH_SAVINGS_END, part: I.B, label: "Cash (savings) — ending",    derivation: input}
+  - {figure: cash_beg,   token: CASH_BEG,   part: I.B,  label: "Cash — beginning (B total)", derivation: {sum: [cash_checking_beg, cash_savings_beg]}}
+  - {figure: cash_end,   token: CASH_END,   part: I.B,  label: "Cash — ending (B total)",    derivation: {sum: [cash_checking_end, cash_savings_end]}}
+  - {figure: van_beg,    token: VAN_BEG,    part: I.C,  label: "Vanguard — beginning", derivation: input}
+  - {figure: van_end,    token: VAN_END,    part: I.C,  label: "Vanguard — ending",    derivation: input}
+  - {figure: fid_beg,    token: FID_BEG,    part: I.D,  label: "Fidelity — beginning", derivation: input}
+  - {figure: fid_end,    token: FID_END,    part: I.D,  label: "Fidelity — ending",    derivation: {static: fidelity.ending_balance}}
+  - {figure: grand_beg,  token: GRAND_BEG,  part: I.H,  label: "Grand total — beginning", derivation: {assets_total: beginning}}
+  - {figure: grand_end,  token: GRAND_END,  part: I.H,  label: "Grand total — ending",    derivation: {assets_total: ending}}
+
+  # ---- Part II — Liabilities (stated; never deducted from the estate) --------
+  - {figure: lia_loans,     token: LIA_LOANS,     part: II.A, label: "A. Loans — balance due",           derivation: {liability_section: loans}}
+  - {figure: lia_cards,     token: LIA_CARDS,     part: II.B, label: "B. Credit Cards — balance due",     derivation: {liability_section: credit_cards}}
+  - {figure: lia_judgments, token: LIA_JUDGMENTS, part: II.C, label: "C. Judgments/Liens — balance due",  derivation: {liability_section: judgments}}
+  - {figure: lia_other,     token: LIA_OTHER,     part: II.D, label: "D. Other — balance due",             derivation: {liability_section: other}}
+  - {figure: lia_total,     token: LIA_TOTAL,     part: II,   label: "Part II — total liabilities",       derivation: {liabilities_total: true}}
+
+  # ---- Part III-A — Income (summed from the categorized ledger) -------------
+  - {figure: inc_pension,  token: INC_PENSION,  part: III.A, label: Pension,         derivation: {ledger: {type: income, income_class: pension}}}
+  - {figure: inc_ss,       token: INC_SS,       part: III.A, label: Social Security, derivation: {ledger: {type: income, income_class: social security}}}
+  - {figure: inc_check,    token: INC_CHECK,    part: III.A, label: Check,           derivation: {ledger: {type: income, income_class: check}}}
+  - {figure: inc_interest, token: INC_INTEREST, part: III.A, label: Interest,        derivation: {ledger: {type: income, income_class: interest}}}
+  - {figure: inc_refund,   token: INC_REFUND,   part: III.A, label: Refund,          derivation: {ledger: {type: income, income_class: refund}}}
+  - {figure: inc_div,      token: INC_DIV,      part: III.A, label: Dividends,       derivation: {ledger: {type: income, income_class: dividend}}}
+  - {figure: inc_flp,      token: INC_FLP,      part: III.A, label: FLP Example LLC,   derivation: {ledger: {type: income, income_class: flp}}}
+  - {figure: inc_total,    token: INC_TOTAL,    part: III.A, label: TOTAL INCOME,    derivation: {income_total: true}}
+
+  # ---- Part III-B — Disbursements (summed from the categorized ledger) ------
+  - {figure: disb_check, token: DISB_CHECK, part: III.B, label: "Checking", derivation: {ledger: {type: expense, account_kind: checking}}}
+  - {figure: disb_sav,   token: DISB_SAV,   part: III.B, label: "Savings",  derivation: {ledger: {type: expense, account_kind: savings}}}
+  - {figure: disb_total, token: DISB_TOTAL, part: III.B, label: TOTAL DISBURSEMENTS, derivation: {disbursement_total: true}}
+
+  # ---- Part IV — Changes in Assets -------------------------------------------
+  - {figure: chg_re,  token: CHG_RE,  part: IV, label: "Real estate sold",            derivation: {asset_change: re}}
+  - {figure: chg_van, token: CHG_VAN, part: IV, label: "Vanguard — funds transferred in", derivation: input}
+  - {figure: chg_fid, token: CHG_FID, part: IV, label: "Fidelity — market value change",  derivation: {asset_change: fid}}
+  - {figure: chg_oth, token: CHG_OTH, part: IV, label: "External transfer in",       derivation: input}
+  - {figure: chg_res, token: CHG_RES, part: IV, label: "Residual — statement-date / rounding", derivation: {residual: true}}
+  - {figure: chg_total, token: CHG_TOTAL, part: IV, label: TOTAL CHANGES, derivation: {changes_total: true}}
+
+  # ---- Summary ---------------------------------------------------------------
+  - {figure: sum_beg,   token: SUM_BEG,   part: Summary, label: "Fiduciary Estate, beginning (Part I)", derivation: {part: grand_beg}}
+  - {figure: sum_inc,   token: SUM_INC,   part: Summary, label: "Add: Income (Part III-A)", derivation: {part: inc_total}}
+  - {figure: sum_disb,  token: SUM_DISB,  part: Summary, label: "Deduct: Disbursements (Part III-B)", derivation: {negate: disb_total}}
+  - {figure: sum_chg,   token: SUM_CHG,   part: Summary, label: "Add/(Deduct): Changes in Assets (Part IV)", derivation: {part: chg_total}}
+  - {figure: sum_total, token: SUM_TOTAL, part: Summary, label: "Summary Total", derivation: {sum: [sum_beg, sum_inc, sum_disb, sum_chg]}}
+  - {figure: sum_end,   token: SUM_END,   part: Summary, label: "Fiduciary Estate, ending (Part I)", derivation: {part: grand_end}}
+
+# The report must reconcile: beginning + income - disbursements + changes ==
+# ending (difference 0), with the Part IV residual within residual_tolerance.
+# Part II is deliberately outside that identity: the form states debts without
+# deducting them from the estate.
+invariants:
+  difference_must_be: 0
+  residual_tolerance: 100.00

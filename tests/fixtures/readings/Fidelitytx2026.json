@@ -1,0 +1,57 @@
+{
+ "header_line": 1,
+ "date_column": 0,
+ "amount_column": 12,
+ "description_columns": [
+  1,
+  3,
+  4,
+  5
+ ],
+ "first_data_line": 2,
+ "last_data_line": 10,
+ "date_format": "%m/%d/%Y",
+ "sign_column": null,
+ "sign_out_values": [],
+ "skip_lines": [
+  {
+   "line": 11,
+   "reason": "disclaimer text"
+  },
+  {
+   "line": 12,
+   "reason": "disclaimer text"
+  },
+  {
+   "line": 13,
+   "reason": "disclaimer text"
+  },
+  {
+   "line": 14,
+   "reason": "disclaimer text"
+  },
+  {
+   "line": 15,
+   "reason": "disclaimer text"
+  },
+  {
+   "line": 16,
+   "reason": "disclaimer text"
+  },
+  {
+   "line": 17,
+   "reason": "disclaimer text"
+  },
+  {
+   "line": 18,
+   "reason": "disclaimer text"
+  },
+  {
+   "line": 19,
+   "reason": "download timestamp footer"
+  }
+ ],
+ "opening_balance": null,
+ "closing_balance": null,
+ "notes": "Amount ($) column (12) is already signed: reinvestments are negative, dividends/cap-gain payouts positive, so no sign column needed. File mixes two accounts (Example Energy ESOP and Rollover IRA); Account (1), Action (3), Symbol (4) and Description (5) together form the transaction description. Lines 11-19 are Fidelity's legal disclaimer and download stamp, not transactions."
+}

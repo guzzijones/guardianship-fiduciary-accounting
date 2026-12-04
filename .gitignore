@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+docs/_build/
+
+# a default local database file
+*.sqlite3
+*.sqlite
+
+.venv/
+venv/
+env/
+.env
+*.env
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# never commit real statements or extracted data
+*.pdf
+!docs/**/*.pdf
+data/
+out/
+
+.DS_Store
+wiki/
+raw/
+
+# local-only golden regression: replays the real 2026 case (real account
+# numbers, names and addresses) against ../guardianship2026/. Never commit it.
+tests/test_golden_2026.py
+*.swp

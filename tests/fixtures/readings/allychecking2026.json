@@ -1,0 +1,17 @@
+{
+ "header_line": 1,
+ "date_column": 0,
+ "amount_column": 2,
+ "description_columns": [
+  4
+ ],
+ "first_data_line": 2,
+ "last_data_line": 573,
+ "date_format": "%Y-%m-%d",
+ "sign_column": null,
+ "sign_out_values": [],
+ "skip_lines": [],
+ "opening_balance": null,
+ "closing_balance": null,
+ "notes": "Amounts are signed (negative = withdrawal, positive = deposit), so no sign column is needed. Column 1 (Time) and column 3 (Type) are auxiliary; Type duplicates the sign information. Data runs continuously from line 2 to the final line 573 with no totals or footer rows."
+}

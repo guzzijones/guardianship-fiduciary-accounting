@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "guardianship-fiduciary-accounting"
+version = "0.1.0"
+description = "Annual fiduciary / guardianship accounting engine: ingest statements, categorize, compute, render, verify."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "guardianship-fiduciary-accounting contributors" }]
+keywords = ["guardianship", "fiduciary", "accounting", "probate", "court-report"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = [
+  "SQLAlchemy>=2.0",
+  "alembic>=1.13",
+  "PyYAML>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+# The HTTP API — an integration surface over the same App, mounted by whatever
+# serves it (there is no `gfa serve`: the CLI is the application, D19).
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+# The terminal application itself — `gfa`, the one surface for the whole workflow.
+# `textual-fspicker` gives the file/folder choosers the import and render steps use.
+tui = ["textual>=8", "textual-fspicker>=1"]
+# Reading a statement that is not CSV. `xlsx` covers spreadsheets, `pdf` covers a
+# document's text; `statements` is both at once. The engine names the one to
+# install when it meets a file it cannot read.
+xlsx = ["openpyxl>=3.1"]
+pdf = ["pypdf>=5"]
+statements = ["openpyxl>=3.1", "pypdf>=5"]
+# Pure-Python rendering of the .ods workbook and .docx document.
+render-python = ["python-docx>=1.1", "odfpy>=1.4"]
+# The user guide in docs/ (reStructuredText + Sphinx).
+docs = ["sphinx>=7"]
+# The ``uno`` render backend and any LLM categorization provider are installed
+# separately; see PLAN.md.
+
+[project.scripts]
+gfa = "guardianship_fiduciary_accounting.application:main"
+
+[project.entry-points."gfa.categorizers"]
+rules = "guardianship_fiduciary_accounting.categorize.rules:build_rules_provider"
+llm = "guardianship_fiduciary_accounting.categorize.llm:build_llm_provider"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/guardianship_fiduciary_accounting"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

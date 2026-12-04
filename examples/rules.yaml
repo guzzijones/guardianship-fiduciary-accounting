@@ -1,0 +1,25 @@
+# Extra categorization rules, prepended to the built-in set.
+#
+#   from guardianship_fiduciary_accounting.categorize import RulesProvider, load_rules
+#   provider = RulesProvider(load_rules("examples/rules.yaml"))
+#
+# Each rule matches when ANY of its `prefixes` or `contains` strings match the
+# normalised description, optionally constrained by `direction` (by amount sign)
+# and `account_kinds`.
+rules:
+  - name: costco
+    contains: [COSTCO]
+    type: expense
+    payee: Costco Wholesale
+
+  - name: kohls
+    contains: [KOHLS]
+    type: expense
+    payee: Kohl's
+
+  - name: blackbear
+    contains: [BLACKBEAR]
+    type: expense
+    payee: BlackBear Sports TV
+    purpose: television subscription
+    account_kinds: [checking, savings]

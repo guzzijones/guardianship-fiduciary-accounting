@@ -1,0 +1,43 @@
+# Workbook spec: the sheets the engine writes and the pivots over them.
+# Mirrors guardianship2026/build_2026.py. Column order is significant — the
+# verifier maps the categorized rows onto these positions.
+#
+# `source` says which account a sheet's rows come from, by its **label** (the
+# account's identity). It documents the layout; reading a statement does not
+# consult it — the file is read on its own terms (see ingest/extract.py).
+form: md-guardianship-annual
+version: 1
+
+sheets:
+  - name: ally_checking
+    source: Ally Checking
+    columns: [Date, Time, Amount, Action, Description, type, income_class, transfer_expense]
+    categories:
+      type: [income, expense, transfer, none]
+      income_class: [check, interest, pension, refund, reimbursement, "social security", dividend, "capital gain", flp, other]
+  - name: savings
+    source: Ally Savings
+    columns: [date, time, amount, action, desc, Type]
+    categories:
+      Type: [income, expense, transfer]
+  - name: vanguard
+    source: Vanguard Brokerage
+    columns: [Settlement Date, Trade Date, Symbol, Name, Transaction Type, Account Type, Quantity, Price, "Commission & Fees", Amount, type]
+    categories:
+      type: [income, transfer, none]
+  - name: fidelity
+    source: Fidelity Retirement
+    static: true
+    columns: [Account, Type, Ending Balance]
+  - name: "tx to aj"
+    columns: [date, amount, type, desc, type tx, reason]
+  - name: report_2026
+    kind: report            # computed, not ingested
+
+# DataPilot pivots. row/value are 0-based column indexes in the source sheet
+# (avoids the 'Type' vs 'type' header collision); function is SUM.
+pivots:
+  - {name: pivot_ally_checking_income_class, sheet: ally_checking, row: 6, value: 2, function: sum}
+  - {name: pivot_ally_checking_type,         sheet: ally_checking, row: 5, value: 2, function: sum}
+  - {name: pivot_savings_type,               sheet: savings,       row: 5, value: 2, function: sum}
+  - {name: pivot_vanguard_type,              sheet: vanguard,      row: 10, value: 9, function: sum}

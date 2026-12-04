@@ -1,0 +1,19 @@
+{
+ "header_line": 1,
+ "date_column": 0,
+ "amount_column": 9,
+ "description_columns": [
+  2,
+  3,
+  4
+ ],
+ "first_data_line": 2,
+ "last_data_line": 29,
+ "date_format": "%m/%d/%Y",
+ "sign_column": null,
+ "sign_out_values": [],
+ "skip_lines": [],
+ "opening_balance": null,
+ "closing_balance": null,
+ "notes": "Amounts in column 9 are already signed (negative = money out), so no sign column is needed. Column 0 (Settlement Date) and column 1 (Trade Date) hold identical dates for these cash-fund transactions; column 0 was chosen. Description columns: Symbol (2), Name (3), Transaction Type (4); Account Type (5) is the constant 'CASH' and was excluded. Note that transfers appear as two legs: e.g., 'Sweep in' shows -36000.0 paired with 'Transfer (incoming)' +36000.0, so paired rows may net to zero. Lines 13-23 were elided in the excerpt but follow the same layout; last data line is 29 (a Dividend row, not a totals line)."
+}

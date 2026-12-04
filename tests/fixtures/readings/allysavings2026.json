@@ -1,0 +1,17 @@
+{
+ "header_line": 1,
+ "date_column": 0,
+ "amount_column": 2,
+ "description_columns": [
+  4
+ ],
+ "first_data_line": 2,
+ "last_data_line": 31,
+ "date_format": "%Y-%m-%d",
+ "sign_column": null,
+ "sign_out_values": [],
+ "skip_lines": [],
+ "opening_balance": null,
+ "closing_balance": null,
+ "notes": "Amounts are signed (negative = withdrawal), so no sign column is needed; the Type column (3) redundantly labels Deposit/Withdrawal. Time is in column 1 but is not part of the date."
+}

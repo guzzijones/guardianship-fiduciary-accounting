@@ -1,0 +1,17 @@
+{
+ "header_line": 1,
+ "date_column": null,
+ "amount_column": 2,
+ "description_columns": [
+  0
+ ],
+ "first_data_line": 2,
+ "last_data_line": 2,
+ "date_format": "",
+ "sign_column": null,
+ "sign_out_values": [],
+ "skip_lines": [],
+ "opening_balance": null,
+ "closing_balance": "101690.65",
+ "notes": "Balance-only snapshot: the table has no date column and no individual transactions. The single data row (line 2) is the combined ending balance of the Rollover IRA and Example ESOP accounts, so it is mapped as the amount with the account name (column 0) as its description. Column 1 ('Type' = retirement) is a category, not a payee/memo. No sign column exists; the stated ending balance is copied exactly into closing_balance."
+}

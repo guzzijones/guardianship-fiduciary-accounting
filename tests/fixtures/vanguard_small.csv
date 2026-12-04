@@ -1,0 +1,4 @@
+Settlement Date,Trade Date,Symbol,Name,Transaction Type,Account Type,Quantity,Price,Commission & Fees,Amount
+9/30/2025,9/30/2025,VMFXX,Vanguard Federal Money Market Fund (Settlement Fund),Reinvestment,CASH,,,,-258.5
+9/30/2025,9/30/2025,VMFXX,Vanguard Federal Money Market Fund (Settlement Fund),Dividend,CASH,,,,258.5
+1/12/2026,1/12/2026,VMFXX,Vanguard Federal Money Market Fund (Settlement Fund),Withdrawal,CASH,,,,1000
